@@ -1,0 +1,68 @@
+{
+  "name": "@dropinblog/react-catalyst",
+  "version": "1.0.0",
+  "description": "BigCommerce Catalyst adapter for @dropinblog/react-core with server-side rendering support",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": "https://github.com/DropInBlog/react-catalyst",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**",
+    "templates/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "dropinblog-catalyst": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/copy-templates.cjs",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dropinblog",
+    "catalyst",
+    "bigcommerce",
+    "nextjs",
+    "blog",
+    "react",
+    "ssr"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "@dropinblog/react-core": "^1.0.12",
+    "@dropinblog/react-nextjs": "^1.0.8",
+    "next": ">=15.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.0.0",
+    "fs-extra": "^11.2.0"
+  },
+  "devDependencies": {
+    "@dropinblog/react-core": "^1.0.12",
+    "@dropinblog/react-nextjs": "^1.0.8",
+    "@types/fs-extra": "^11.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
