@@ -2,12 +2,12 @@
 
 [BigCommerce Catalyst](https://www.catalyst.dev/) adapter for [@dropinblog/react-core](https://www.npmjs.com/package/@dropinblog/react-core), built on top of [@dropinblog/react-nextjs](https://www.npmjs.com/package/@dropinblog/react-nextjs).
 
-Catalyst is built on Next.js, but its App Router lives at `core/app/[locale]/(default)/` and every request is routed through Catalyst's locale-aware routing layer. This package ships templates that are placed in the correct location and work in a Catalyst storefront right after install — no manual file moving required.
+Catalyst is built on Next.js, but its App Router lives at `core/app/[locale]/(default)/` and every request is routed through Catalyst's locale-aware routing layer. This package ships templates that are placed in the correct location and work in a Catalyst storefront right after install, with no manual file moving required.
 
 ## Features
 
 - Full server-side rendering (SSR) support
-- Templates installed directly into `core/app/[locale]/(default)/blog/` — works out of the box with Catalyst's locale routing
+- Templates installed directly into `core/app/[locale]/(default)/blog/`, working out of the box with Catalyst's locale routing
 - Blog pages render inside your storefront's existing header/footer layout
 - SEO-optimized with the Next.js metadata API
 - Missing posts render your storefront's 404 page
@@ -35,7 +35,7 @@ DROPINBLOG_API_TOKEN=your_dropinblog_api_token
 
 ### 2. Install Templates
 
-Run the CLI from your Catalyst project root (or `core/` — both work):
+Run the CLI from your Catalyst project root (or `core/`; both work):
 
 ```bash
 npx dropinblog-catalyst install
@@ -67,7 +67,7 @@ Visit `http://localhost:3000/blog` to see your blog rendered inside your storefr
 
 ## How It Works
 
-Catalyst's routing layer rewrites every storefront request to a locale-prefixed path (e.g. `/blog/my-post` → `/en/blog/my-post`), so all blog routes — including the RSS feeds and sitemap — live under the `[locale]` segment. The templates handle the `locale` param automatically, and the blog pages render within the `(default)` route group so they inherit your storefront's header, footer, and providers.
+Catalyst's routing layer rewrites every storefront request to a locale-prefixed path (e.g. `/blog/my-post` → `/en/blog/my-post`), so all blog routes, including the RSS feeds and sitemap, live under the `[locale]` segment. The templates handle the `locale` param automatically, and the blog pages render within the `(default)` route group so they inherit your storefront's header, footer, and providers.
 
 ## CLI Options
 
