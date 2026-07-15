@@ -57,6 +57,20 @@ This installs the blog routes into `core/app/[locale]/(default)/blog/`:
 
 > **Note:** If a `blog/` directory already exists (some Catalyst versions ship a built-in BigCommerce blog), the installer moves it to `_blog-backup/` (the underscore prefix makes it a [private folder](https://nextjs.org/docs/app/getting-started/project-structure#private-folders), so it is excluded from routing). Delete it once you're happy with DropInBlog, or move it back to `blog/` to restore the original.
 
+## Build Hook URL
+
+DropInBlog can notify your site whenever your blog changes. In your DropInBlog dashboard, go to **Settings** and set the **Build Hook URL** to any endpoint you choose. DropInBlog sends an HTTP POST request to that URL every time blog content or design changes, including when:
+
+- A post is published, updated, or deleted
+- A category or author is added, updated, or deleted
+- Layout or design settings are saved
+
+Post events include a JSON body with the `postId` and `slug` of the affected post; other events send an empty payload.
+
+This is most useful for statically built sites: paste the deploy hook URL from your hosting provider (Vercel, Netlify, Cloudflare Pages, etc.) and every blog change triggers a fresh build, so your published site is never stale.
+
+With Catalyst you typically don't need it: blog pages are rendered server-side on each request, and this package caches API responses for 5 minutes by default (configurable via `cacheTtlMs`), so content changes appear on your storefront within a few minutes automatically. Set a Build Hook URL if you deploy your storefront statically, or if you want a webhook for your own automation whenever blog content changes.
+
 ## License
 
 MIT
