@@ -31,6 +31,7 @@ async function fetchData(slug?: string[]) {
   // Shared client: react-core's TTL cache + in-flight dedupe collapse the
   // double fetch between generateMetadata and the page render.
   const client = createCatalystServerClient({ requestOrigin: await getRequestOrigin() });
+  const [first, second, third, fourth] = slug ?? [];
 
   try {
     if (!slug || slug.length === 0) {
@@ -38,40 +39,40 @@ async function fetchData(slug?: string[]) {
       return await client.fetchMainList(1);
     }
 
-    if (slug.length === 2 && slug[0] === 'page') {
+    if (slug.length === 2 && first === 'page' && second) {
       // /blog/page/{page} - main list pagination
-      const page = parseInt(slug[1], 10);
+      const page = parseInt(second, 10);
       if (isNaN(page)) notFound();
       return await client.fetchMainList(page);
     }
 
-    if (slug.length === 2 && slug[0] === 'category') {
+    if (slug.length === 2 && first === 'category' && second) {
       // /blog/category/{slug} - category list
-      return await client.fetchCategory(slug[1], 1);
+      return await client.fetchCategory(second, 1);
     }
 
-    if (slug.length === 4 && slug[0] === 'category' && slug[2] === 'page') {
+    if (slug.length === 4 && first === 'category' && second && third === 'page' && fourth) {
       // /blog/category/{slug}/page/{page} - category pagination
-      const page = parseInt(slug[3], 10);
+      const page = parseInt(fourth, 10);
       if (isNaN(page)) notFound();
-      return await client.fetchCategory(slug[1], page);
+      return await client.fetchCategory(second, page);
     }
 
-    if (slug.length === 2 && slug[0] === 'author') {
+    if (slug.length === 2 && first === 'author' && second) {
       // /blog/author/{slug} - author list
-      return await client.fetchAuthor(slug[1], 1);
+      return await client.fetchAuthor(second, 1);
     }
 
-    if (slug.length === 4 && slug[0] === 'author' && slug[2] === 'page') {
+    if (slug.length === 4 && first === 'author' && second && third === 'page' && fourth) {
       // /blog/author/{slug}/page/{page} - author pagination
-      const page = parseInt(slug[3], 10);
+      const page = parseInt(fourth, 10);
       if (isNaN(page)) notFound();
-      return await client.fetchAuthor(slug[1], page);
+      return await client.fetchAuthor(second, page);
     }
 
-    if (slug.length === 1) {
+    if (slug.length === 1 && first) {
       // /blog/{postSlug} - single post
-      return await client.fetchPost(slug[0]);
+      return await client.fetchPost(first);
     }
   } catch (error) {
     // Missing post/category/author renders the storefront's 404 page
