@@ -129,12 +129,16 @@ export async function installTemplates(targetDir: string, routePathInput = 'blog
     await rewriteRoutePath(targetBlogDir, routePath);
   }
 
+  // The Next.js app root is three levels up from app/[locale]/(default) —
+  // core/ in the monorepo layout, the project root in the flattened layout.
+  const appRoot = path.dirname(path.dirname(path.dirname(defaultGroupDir)));
+
   console.log(chalk.green('✓ Templates installed successfully!'));
   console.log(chalk.cyan(`\nInstalled into: ${targetBlogDir}`));
   console.log(chalk.cyan('\nNext steps:'));
-  console.log('1. Install dependencies (from core/):');
+  console.log(`1. Install dependencies (from ${appRoot}):`);
   console.log('   pnpm add @dropinblog/react-catalyst @dropinblog/react-nextjs @dropinblog/react-core');
-  console.log('2. Add your DropInBlog credentials to core/.env.local:');
+  console.log(`2. Add your DropInBlog credentials to ${path.join(appRoot, '.env.local')}:`);
   console.log('   DROPINBLOG_BLOG_ID=your-blog-id');
   console.log('   DROPINBLOG_API_TOKEN=your-api-token');
   console.log('3. Start your Catalyst development server');

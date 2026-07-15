@@ -31,6 +31,7 @@ export function createCatalystServerClient(
     config.basePath,
     config.apiBaseUrl,
     config.blogUrl,
+    config.requestOrigin,
     config.cacheTtlMs,
     config.defaultFields,
     packageSource,
