@@ -13,6 +13,9 @@ interface PageParams {
     locale: string;
     slug?: string[];
   }>;
+  searchParams: Promise<{
+    preview?: string | string[];
+  }>;
 }
 
 // The rendered API uses the request origin to build pretty /blog/{slug}
@@ -27,7 +30,7 @@ async function getRequestOrigin() {
   return `${proto}://${host}`;
 }
 
-async function fetchData(slug?: string[]) {
+async function fetchData(slug?: string[], preview?: string) {
   // Shared client: react-core's TTL cache + in-flight dedupe collapse the
   // double fetch between generateMetadata and the page render.
   const client = createCatalystServerClient({ requestOrigin: await getRequestOrigin() });
@@ -72,7 +75,8 @@ async function fetchData(slug?: string[]) {
 
     if (slug.length === 1 && first) {
       // /blog/{postSlug} - single post
-      return await client.fetchPost(first);
+      // ?preview carries the token from the admin's Preview Post link for a draft or scheduled post
+      return await client.fetchPost(first, { preview });
     }
   } catch (error) {
     // Missing post/category/author renders the storefront's 404 page
@@ -84,15 +88,20 @@ async function fetchData(slug?: string[]) {
   notFound();
 }
 
-export async function generateMetadata({ params }: PageParams) {
+async function getPreview(searchParams: PageParams['searchParams']) {
+  const { preview } = await searchParams;
+  return typeof preview === 'string' ? preview : undefined;
+}
+
+export async function generateMetadata({ params, searchParams }: PageParams) {
   const { slug } = await params;
-  const data = await fetchData(slug);
+  const data = await fetchData(slug, await getPreview(searchParams));
   return getMetadata({ data, blogBaseUrl: '/blog' });
 }
 
-export default async function BlogPage({ params }: PageParams) {
+export default async function BlogPage({ params, searchParams }: PageParams) {
   const { slug } = await params;
-  const data = await fetchData(slug);
+  const data = await fetchData(slug, await getPreview(searchParams));
   const { styles, scripts } = extractStylesAndScripts({ data, blogBaseUrl: '/blog' });
 
   const proxyjsScript = scripts.find((s) => s.src?.includes('proxyjs'));
