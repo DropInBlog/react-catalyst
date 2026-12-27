@@ -1,6 +1,8 @@
+import { DropInBlogContent } from '@dropinblog/react-core';
 import {
   createCatalystServerClient,
   extractStylesAndScripts,
+  getHeadElementDescriptors,
   getMetadata,
   isApiNotFoundError,
 } from '@dropinblog/react-catalyst';
@@ -104,18 +106,31 @@ export default async function BlogPage({ params, searchParams }: PageParams) {
   const data = await fetchData(slug, await getPreview(searchParams));
   const { styles, scripts } = extractStylesAndScripts({ data, blogBaseUrl: '/blog' });
 
-  const proxyjsScript = scripts.find((s) => s.src?.includes('proxyjs'));
+  const stylesheets = getHeadElementDescriptors({ data, blogBaseUrl: '/blog' }).filter(
+    ({ tag }) => tag === 'link',
+  );
+  // The search script attaches to the search dialog and never runs again, so
+  // it waits for the first page that has one.
+  const hasSearchDialog = data.body_html?.includes('dib-search-dialog');
+  const externalScripts = scripts.filter(
+    (s) => s.src && (s.src !== data.head_data?.js_search || hasSearchDialog),
+  );
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: styles }} suppressHydrationWarning />
-      <div dangerouslySetInnerHTML={{ __html: data.body_html || '' }} suppressHydrationWarning />
-      {proxyjsScript && (
-        <Script
-          src={proxyjsScript.src}
-          strategy="afterInteractive"
+      {stylesheets.map(({ attributes }) => (
+        <link
+          key={String(attributes?.href)}
+          rel="stylesheet"
+          href={String(attributes?.href)}
+          precedence="default"
         />
-      )}
+      ))}
+      <style dangerouslySetInnerHTML={{ __html: styles }} suppressHydrationWarning />
+      <DropInBlogContent as="div" bodyHtml={data.body_html} />
+      {externalScripts.map(({ src, type }) => (
+        <Script key={src} src={src} type={type} strategy="afterInteractive" />
+      ))}
       {scripts.filter((s) => s.content).map((script, index) => (
         <Script
           key={`inline-${index}`}
