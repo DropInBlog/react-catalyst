@@ -5,7 +5,10 @@ export async function GET(
   { params }: { params: Promise<{ locale: string; slug: string }> },
 ) {
   const { slug } = await params;
-  const client = createCatalystServerClient({ requestOrigin: new URL(request.url).origin });
+  const client = createCatalystServerClient({
+    basePath: '/blog',
+    requestOrigin: new URL(request.url).origin,
+  });
 
   try {
     const data = await client.fetchAuthorFeed(slug);

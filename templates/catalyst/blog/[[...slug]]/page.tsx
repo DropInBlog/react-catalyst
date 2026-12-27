@@ -35,7 +35,10 @@ async function getRequestOrigin() {
 async function fetchData(slug?: string[], preview?: string) {
   // Shared client: react-core's TTL cache + in-flight dedupe collapse the
   // double fetch between generateMetadata and the page render.
-  const client = createCatalystServerClient({ requestOrigin: await getRequestOrigin() });
+  const client = createCatalystServerClient({
+    basePath: '/blog',
+    requestOrigin: await getRequestOrigin(),
+  });
   const [first, second, third, fourth] = slug ?? [];
 
   try {

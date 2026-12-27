@@ -71,7 +71,7 @@ async function backupExistingDir(parentDir: string, existingDir: string, name: s
 /**
  * Rewrites the default `/blog` mount path in every copied template file to the
  * chosen path. The templates only ever reference the mount path as the literal
- * `/blog` (blogBaseUrl and comments), and the package imports use
+ * `/blog` (basePath, blogBaseUrl and comments), and the package imports use
  * `@dropinblog/...` (which contains `nblog/`, never `/blog`), so a literal
  * replace is safe and complete.
  */

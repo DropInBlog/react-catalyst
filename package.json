@@ -1,6 +1,6 @@
 {
   "name": "@dropinblog/react-catalyst",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "BigCommerce Catalyst adapter for @dropinblog/react-core with server-side rendering support",
   "publishConfig": {
     "access": "public"

@@ -2,12 +2,12 @@
 
 Embed your DropInBlog blog in a [BigCommerce Catalyst](https://www.catalyst.dev/) storefront. This adapter builds on [@dropinblog/react-nextjs](https://www.npmjs.com/package/@dropinblog/react-nextjs) and [@dropinblog/react-core](https://www.npmjs.com/package/@dropinblog/react-core) to deliver a fully server-rendered blog that lives inside your Catalyst app.
 
-Catalyst is built on Next.js, but its App Router lives at `core/app/[locale]/(default)/` and every request is routed through Catalyst's locale-aware routing layer. This package ships templates that are placed in the correct location and work in a Catalyst storefront right after install, with no manual file moving required.
+Catalyst is built on Next.js, but its App Router lives at `app/[locale]/(default)/` and every request is routed through Catalyst's locale-aware routing layer. This package ships templates that are placed in the correct location and work in a Catalyst storefront right after install, with no manual file moving required.
 
 ## Features
 
 - Full server-side rendering (SSR) support
-- Templates installed directly into `core/app/[locale]/(default)/blog/`, working out of the box with Catalyst's locale routing
+- Templates installed directly into `app/[locale]/(default)/blog/`, working out of the box with Catalyst's locale routing
 - Blog pages render inside your storefront's existing header/footer layout
 - SEO-optimized with the Next.js metadata API
 - Missing posts render your storefront's 404 page
@@ -16,17 +16,19 @@ Catalyst is built on Next.js, but its App Router lives at `core/app/[locale]/(de
 
 ## Installation
 
-From your Catalyst project's `core/` directory:
+From your Catalyst project root:
 
 ```bash
 pnpm add @dropinblog/react-catalyst @dropinblog/react-nextjs @dropinblog/react-core
 ```
 
+> **Note:** If your project has a `core/` directory (a clone of the full Catalyst repository), run every command in this README from `core/`. File paths are relative to it too.
+
 ## Quick Start
 
 ### 1. Configure Environment Variables
 
-Add your DropInBlog credentials to `core/.env.local`:
+Add your DropInBlog credentials to `.env.local`:
 
 ```env
 DROPINBLOG_BLOG_ID=your_dropinblog_blog_id
@@ -35,13 +37,13 @@ DROPINBLOG_API_KEY=your_dropinblog_api_key
 
 ### 2. Install Templates
 
-Run the CLI from your Catalyst project root (or `core/`; both work):
+Run the CLI from the same directory:
 
 ```bash
 npx dropinblog-catalyst install
 ```
 
-This installs the blog routes into `core/app/[locale]/(default)/blog/`:
+This installs the blog routes into `app/[locale]/(default)/blog/`:
 
 - `/blog` - Main blog list
 - `/blog/page/[page]` - Paginated blog list

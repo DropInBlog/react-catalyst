@@ -1,7 +1,10 @@
 import { createCatalystServerClient } from '@dropinblog/react-catalyst';
 
 export async function GET(request: Request) {
-  const client = createCatalystServerClient({ requestOrigin: new URL(request.url).origin });
+  const client = createCatalystServerClient({
+    basePath: '/blog',
+    requestOrigin: new URL(request.url).origin,
+  });
   const data = await client.fetchSitemap();
   const sitemapXml = (data as any).sitemap || data.body_html;
 
