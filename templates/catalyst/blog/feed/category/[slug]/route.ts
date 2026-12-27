@@ -1,4 +1,8 @@
-import { createCatalystServerClient, isApiNotFoundError } from '@dropinblog/react-catalyst';
+import {
+  createCatalystServerClient,
+  getRequestOrigin,
+  isApiNotFoundError,
+} from '@dropinblog/react-catalyst';
 
 export async function GET(
   request: Request,
@@ -7,7 +11,7 @@ export async function GET(
   const { slug } = await params;
   const client = createCatalystServerClient({
     basePath: '/blog',
-    requestOrigin: new URL(request.url).origin,
+    requestOrigin: getRequestOrigin(request.headers),
   });
 
   try {

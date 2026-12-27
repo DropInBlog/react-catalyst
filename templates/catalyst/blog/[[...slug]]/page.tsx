@@ -4,6 +4,7 @@ import {
   extractStylesAndScripts,
   getHeadElementDescriptors,
   getMetadata,
+  getRequestOrigin,
   isApiNotFoundError,
 } from '@dropinblog/react-catalyst';
 import { notFound } from 'next/navigation';
@@ -20,24 +21,12 @@ interface PageParams {
   }>;
 }
 
-// The rendered API uses the request origin to build pretty /blog/{slug}
-// permalinks during SSR. DROPINBLOG_BLOG_URL overrides it when the public
-// URL differs from the request host (e.g. behind a proxy).
-async function getRequestOrigin() {
-  const h = await headers();
-  const host = h.get('host');
-  if (!host) return undefined;
-  const isLocal = host.startsWith('localhost') || host.startsWith('127.0.0.1');
-  const proto = h.get('x-forwarded-proto') ?? (isLocal ? 'http' : 'https');
-  return `${proto}://${host}`;
-}
-
 async function fetchData(slug?: string[], preview?: string) {
   // Shared client: react-core's TTL cache + in-flight dedupe collapse the
   // double fetch between generateMetadata and the page render.
   const client = createCatalystServerClient({
     basePath: '/blog',
-    requestOrigin: await getRequestOrigin(),
+    requestOrigin: getRequestOrigin(await headers()),
   });
   const [first, second, third, fourth] = slug ?? [];
 

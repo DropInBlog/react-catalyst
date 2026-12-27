@@ -1,11 +1,11 @@
-import { createCatalystServerClient } from '@dropinblog/react-catalyst';
+import { createCatalystServerClient, getRequestOrigin } from '@dropinblog/react-catalyst';
 
 export async function GET(request: Request) {
   // Created inside the handler so `next build` doesn't require env vars at
   // module-evaluation time; the shared client makes this free.
   const client = createCatalystServerClient({
     basePath: '/blog',
-    requestOrigin: new URL(request.url).origin,
+    requestOrigin: getRequestOrigin(request.headers),
   });
   const data = await client.fetchFeed();
   const feedXml = (data as any).feed || data.body_html;
